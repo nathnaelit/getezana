@@ -60,7 +60,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg)}nav div{align-items:cen
   <span class="badge">Launch prices until March 31, 2027</span>
   <h1>Your Ethiopian documents, translated right the first time.</h1>
   <div class="am">የአማርኛ ትርጉም አገልግሎት</div>
-  <p>Certified Amharic to English translations that meet USCIS requirements, from <b>$20 a page</b>. Done by native speakers, delivered in 2–3 business days, or in 24 hours when you need it fast.</p>
+  <p>Certified Amharic to English translations that meet USCIS requirements, from <b>$20 a page</b>. Done by native speakers, delivered in 2 business days, or within 24 hours for up to 3 pages when you need it fast.</p>
   <div class="hcta"><a href="#order">Start my order</a><a href="#prices" class="ghost">See all prices</a></div>
   <div class="flag"><i style="background:#2fa35b"></i><i style="background:var(--y)"></i><i style="background:var(--r)"></i></div>
   <p>Ethiopian-calendar dates converted on every certified document. Names spelled exactly as in your passport. Your documents are kept private and deleted when you ask.</p>
@@ -78,8 +78,8 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg)}nav div{align-items:cen
    <div><label for="c-qty" id="c-qlab">Pages</label><input id="c-qty" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
    <div><label for="c-dir">Direction</label><select id="c-dir"><option>Amharic → English</option><option>English → Amharic</option></select></div>
   </div>
-  <label class="chk"><input type="checkbox" id="c-rush"> Rush: delivered within 24 hours (+$10 per page)</label>
-  <div class="total"><div><small>Estimated total</small><b id="c-total">$20</b></div><small id="c-note">1 page = up to 250 words. Standard delivery 2–3 business days.</small></div>
+  <label class="chk"><input type="checkbox" id="c-rush"> <span id="c-rlab">Rush: delivered within 24 hours (+$5 per page, up to 3 pages)</span></label>
+  <div class="total"><div><small>Estimated total</small><b id="c-total">$20</b></div><small id="c-note">1 page = up to 250 words. Standard delivery 2 business days.</small></div>
  </form>
 </div></section>
 
@@ -102,7 +102,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg)}nav div{align-items:cen
 </style>
 <div class="w"><div class="why">
  <div><b>Meets USCIS requirements</b><span>Full translation plus a signed certificate of accuracy.</span></div>
- <div><b>Native Amharic speakers</b><span>Every word done by a person, never by machine translation.</span></div>
+ <div><b>Native Amharic speakers</b><span>Every word done by a person, never by machine translation. Ask us anything in Amharic or English.</span></div>
  <div><b>Dates and names done right</b><span>Ethiopian calendar converted. Names spelled as in your passport.</span></div>
  <div><b>Private by default</b><span>Only your translator sees your papers. Deleted when you ask.</span></div>
 </div></div>
@@ -183,7 +183,7 @@ button:disabled{opacity:.6;cursor:wait}
   <div><label for="o-date">Needed by (optional)</label><input id="o-date" type="date"></div></div>
   <div class="row"><div><label for="o-dir">Direction</label><select id="o-dir"><option>Amharic → English</option><option>English → Amharic</option></select></div>
   <div><label for="o-for">Where will it be used?</label><select id="o-for"><option>USCIS / immigration</option><option>School or university</option><option>Court</option><option>Personal or business</option><option>Other</option></select></div></div>
-  <label class="chk"><input type="checkbox" id="o-rush"> I need rush delivery (24 hours)</label>
+  <label class="chk"><input type="checkbox" id="o-rush"> I need rush delivery (24 hours, up to 3 pages; for more we confirm the fastest date)</label>
   <label for="o-files">Your documents</label>
   <div class="drop" id="o-drop"><input id="o-files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.webp,application/pdf,image/*">
    <p><b>Choose files</b> or drop them here</p><p class="note" style="margin:0">PDF or photos (JPG, PNG, HEIC). Up to 10 files, 15 MB each. Photograph each page flat, in good light, with all four corners showing.</p></div>
@@ -249,13 +249,13 @@ const $=i=>document.getElementById(i);
 const prices=[
  ["Certified document translation","Birth, marriage, divorce and death records, IDs, diplomas, transcripts, police records. 1 page = up to 250 words.","$20 / page","$25 / page"],
  ["Immigration bundle","Any 3 certified pages, for example birth certificate, marriage certificate and police record.","$55","$65"],
- ["Rush delivery","Certified pages delivered within 24 hours.","+$10 / page","+$10 / page"],
+ ["Rush delivery","Up to 3 certified pages delivered within 24 hours. For larger orders we confirm the fastest date we can do.","+$5 / page","+$10 / page"],
  ["General translation","Letters, notices, health and community material, business documents. English ↔ Amharic.","$0.09 / word, $25 minimum","$0.10 / word"],
  ["Proofreading","We check and correct an existing translation.","$0.04 / word, $15 minimum","$0.04 / word"]];
 $("ptab").innerHTML=prices.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="p">${r[2]}</td><td class="p">${r[3]===r[2]||r[2].startsWith(r[3])?"Same":"<s>"+r[3]+"</s>"}</td></tr>`).join("");
 const steps=[["Order and upload","Fill in the form below and upload clear photos or scans. It takes two minutes."],["Get your exact price","Within one business day we email the price and a secure invoice."],["Pay securely","Pay by card, bank transfer, Apple Pay or Google Pay. We start as soon as it's paid."],["Receive your PDF","Check the translation, ask for any name fixes, and get the signed final PDF."]];
 $("steps").innerHTML=steps.map((s,i)=>`<div><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
-const faqs=[["Will USCIS accept your certified translations?","USCIS asks for a full English translation with a certificate from the translator saying they are competent to translate and that the translation is complete and accurate. Every certified translation we deliver includes that signed certificate."],["Do I need a notarized translation?","Not for USCIS. Some schools and courts ask for notarization. Tell us in the order form and we will tell you if it is needed and what it costs."],["What does one page mean?","Up to 250 words of the original document. Most birth and marriage certificates are one page."],["How do you handle Ethiopian dates?","Ethiopian documents use the Ethiopian calendar. We convert every date to the Gregorian calendar, so dates match your other papers."],["Is my information private?","Yes. Your files upload over an encrypted connection to private storage that only Ezana Solutions can open. Only your translator and checker see them. We never use them for anything else, including training software, and we delete them 90 days after delivery, or sooner if you ask."],["How do I pay?","After we check your documents, we email the exact price and a secure invoice from our bank, Bluevine. You can pay by card, bank transfer, Apple Pay or Google Pay. Nothing is charged when you place the order, and you pay before the translation starts. We never see your card or bank numbers."]];
+const faqs=[["Will USCIS accept your certified translations?","USCIS asks for a full English translation with a certificate from the translator saying they are competent to translate and that the translation is complete and accurate. Every certified translation we deliver includes that signed certificate."],["Do I need a notarized translation?","Not for USCIS. Some schools and courts ask for notarization. Tell us in the order form and we will tell you if it is needed and what it costs."],["How fast will I get it?","Standard delivery is 2 business days after payment. Rush delivery within 24 hours is available for up to 3 pages. For more than 10 pages we confirm the price and delivery date by email before you pay, usually about 5 pages per business day."],["What does one page mean?","Up to 250 words of the original document. Most birth and marriage certificates are one page."],["How do you handle Ethiopian dates?","Ethiopian documents use the Ethiopian calendar. We convert every date to the Gregorian calendar, so dates match your other papers."],["Is my information private?","Yes. Your files upload over an encrypted connection to private storage that only Ezana Solutions can open. Only your translator and checker see them. We never use them for anything else, including training software, and we delete them 90 days after delivery, or sooner if you ask."],["How do I pay?","After we check your documents, we email the exact price and a secure invoice from our bank, Bluevine. You can pay by card, bank transfer, Apple Pay or Google Pay. Nothing is charged when you place the order, and you pay before the translation starts. We never see your card or bank numbers."]];
 $("faqs").innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
 
 const money=n=>"$"+(Math.round(n*100)/100).toFixed(Number.isInteger(Math.round(n*100)/100)?0:2);
@@ -263,10 +263,15 @@ function calc(){
  const s=$("c-svc").value,q=Math.max(1,Math.floor(+$("c-qty").value||1)),rush=$("c-rush").checked;
  const words=s==="gen"||s==="proof";
  $("c-qlab").textContent=words?"Words":"Pages";
- $("c-rush").disabled=words;$("c-rush").parentElement.style.opacity=words?.45:1;
+ const RMAX=3,paged=!words,big=paged&&q>10,rOK=paged&&q<=RMAX;
+ if(paged&&!rOK)$("c-rush").checked=false;
+ const r=rOK&&$("c-rush").checked;
+ $("c-rush").disabled=!rOK;$("c-rush").parentElement.style.opacity=rOK?1:.45;
+ $("c-rlab").textContent=paged&&!rOK?"Rush (24 hours) is available for up to 3 pages. For more, order and we'll confirm the fastest date we can do.":"Rush: delivered within 24 hours (+$5 per page, up to 3 pages)";
+ const when=big?"Large order: this is an estimate. We confirm the price and delivery date by email before you pay (about 5 pages per business day).":r?"Delivered within 24 hours.":"Standard delivery 2 business days.";
  let t,n;
- if(s==="cert"){t=20*q+(rush?10*q:0);n="1 page = up to 250 words. Standard delivery 2–3 business days."}
- else if(s==="bundle"){const sets=Math.ceil(q/3);t=55*sets+(rush?10*q:0);n=`Priced in sets of 3 pages (${sets} set${sets>1?"s":""}).`}
+ if(s==="cert"){t=20*q+(r?5*q:0);n="1 page = up to 250 words. "+when}
+ else if(s==="bundle"){const sets=Math.ceil(q/3);t=55*sets+(r?5*q:0);n=`Priced in sets of 3 pages (${sets} set${sets>1?"s":""}). `+when}
  else if(s==="gen"){t=Math.max(25,.09*q);n="Minimum order $25. Delivery time depends on length."}
  else{t=Math.max(15,.04*q);n="Minimum order $15."}
  $("c-total").textContent=money(t);$("c-note").textContent=n;
@@ -290,7 +295,8 @@ $("o-files").addEventListener("change",e=>{addFiles(e.target.files);e.target.val
 const dz=$("o-drop");["dragenter","dragover"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add("on")}));
 ["dragleave","drop"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove("on")}));dz.addEventListener("drop",e=>addFiles(e.dataTransfer.files));
 function estimate(){const s=$("o-svc").selectedIndex,q=Math.max(1,parseInt(($("o-qty").value.match(/\d+/)||[1])[0])),r=$("o-rush").checked;
- return s===0?20*q+(r?10*q:0):s===1?55*Math.ceil(q/3)+(r?10*q:0):s===2?(q>20?Math.max(25,.09*q):null):(q>20?Math.max(15,.04*q):null)}
+ const rr=r&&q<=3;
+ return s===0?20*q+(rr?5*q:0):s===1?55*Math.ceil(q/3)+(rr?5*q:0):s===2?(q>20?Math.max(25,.09*q):null):(q>20?Math.max(15,.04*q):null)}
 const v=i=>$(i).value.trim();
 function fallback(){const txt=`New translation order\n\nName: ${v("o-name")}\nEmail: ${v("o-email")}\nPhone: ${v("o-phone")||"-"}\nService: ${v("o-svc")}\nDirection: ${v("o-dir")}\nUsed for: ${v("o-for")}\nDocuments: ${v("o-docs")}\nPages or words: ${v("o-qty")||"-"}\nNeeded by: ${v("o-date")||"-"}\nRush: ${$("o-rush").checked?"Yes":"No"}\nNotes: ${v("o-note")||"-"}`;
  $("o-text").textContent=txt;$("o-mail").href=`mailto:${EMAIL}?subject=${encodeURIComponent("Translation order - "+v("o-name"))}&body=${encodeURIComponent(txt)}`;$("out2").style.display="block"}
